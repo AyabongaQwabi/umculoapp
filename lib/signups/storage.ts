@@ -22,7 +22,7 @@ export async function getSignup(id: string): Promise<Signup | null> {
 
 export async function updateSignup(
   id: string,
-  patch: Partial<Pick<Signup, "status" | "yocoCheckoutId">>,
+  patch: Partial<Pick<Signup, "status" | "yocoCheckoutId" | "amountCents">>,
 ): Promise<Signup | null> {
   const existing = await getSignup(id);
   if (!existing) return null;

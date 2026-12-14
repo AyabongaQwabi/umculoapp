@@ -12,6 +12,8 @@ export interface Signup {
   createdAt: string;
   updatedAt: string;
   yocoCheckoutId?: string;
+  /** What the checkout asked for, so the webhook can check what was paid. */
+  amountCents?: number;
 }
 
 export interface SignupFormInput {

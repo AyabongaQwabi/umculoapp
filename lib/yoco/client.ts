@@ -69,7 +69,8 @@ async function yocoFetch<T>(
 }
 
 export function isYocoConfigured(): boolean {
-  return Boolean(process.env.YOCO_SECRET_KEY?.trim());
+  // Without the webhook secret we could take money and never record it.
+  return Boolean(process.env.YOCO_SECRET_KEY?.trim() && process.env.YOCO_WEBHOOK_SECRET?.trim());
 }
 
 export async function createSignupYocoCheckout(

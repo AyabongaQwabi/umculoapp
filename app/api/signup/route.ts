@@ -116,7 +116,7 @@ export async function POST(request: Request) {
       failureUrl,
     });
 
-    await updateSignup(signupId, { yocoCheckoutId: checkout.id });
+    await updateSignup(signupId, { yocoCheckoutId: checkout.id, amountCents });
 
     return NextResponse.json({
       ok: true,

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { applySignupReturnStatus } from "@/lib/signups/return";
 import { getSignup } from "@/lib/signups/storage";
 
 export const metadata = {
@@ -59,12 +58,7 @@ export default async function SignupPage({
     );
   }
 
-  signup = await applySignupReturnStatus(signup, {
-    cancelled,
-    failed: failedQuery,
-    quote: quoteOnly,
-  });
-
+  // Coming back from checkout proves nothing; only Yoco's webhook marks a signup paid.
   const showPaid = signup.status === "paid";
   const showQuote = quoteOnly && !showPaid;
   const showFailed =
@@ -154,7 +148,9 @@ export default async function SignupPage({
               {signup.package}
             </h1>
             <p className="mt-4 text-base text-white/75">
-              Current status: {signup.status.replaceAll("_", " ")}.
+              {signup.status === "pending_payment"
+                ? "We're waiting for your payment to be confirmed. Refresh this page in a minute."
+                : `Current status: ${signup.status.replaceAll("_", " ")}.`}
             </p>
           </>
         )}
